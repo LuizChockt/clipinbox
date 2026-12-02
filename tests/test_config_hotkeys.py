@@ -24,6 +24,12 @@ def test_missing_config_returns_defaults(tmp_path):
     assert load_config(tmp_path / "missing.json") == (Config(), None)
 
 
+def test_preferences_saved_with_utf8_bom(tmp_path):
+    path = tmp_path / "config.json"
+    path.write_text('{"hotkey": "Ctrl+Shift+F9", "notify_success": false}', encoding="utf-8-sig")
+    assert load_config(path) == (Config(hotkey="Ctrl+Shift+F9", notify_success=False), None)
+
+
 @pytest.mark.parametrize(
     "data",
     [

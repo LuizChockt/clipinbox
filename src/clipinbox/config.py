@@ -52,7 +52,7 @@ def load_config(path: Path) -> tuple[Config, str | None]:
     try:
         if path.stat().st_size > 65536:
             raise ValueError
-        data = json.loads(path.read_text(encoding="utf-8"))
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
         if not isinstance(data, dict):
             raise ValueError
         return Config(**data).validated(), None
