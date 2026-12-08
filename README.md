@@ -43,7 +43,7 @@ Compara com `SHA256SUMS.txt` da mesma release.
 1. Seleciona um trecho no navegador, PDF ou outro aplicativo.
 2. Pressiona **Ctrl+C**.
 3. Pressiona **Ctrl+Alt+M**.
-4. Uma notificação confirma a gravação; a janela em uso mantém o foco.
+4. Para conferir a primeira captura, clica com o botão direito no ícone da bandeja e escolhe **Abrir Inbox**. O trecho aparece no fim do arquivo, com data e hora. As próximas capturas podem ser feitas com o Inbox fechado.
 
 O texto que estiver no clipboard no momento da leitura é salvo. O ClipInbox não
 simula Ctrl+C e não transforma nem limpa o conteúdo. Imagens e arquivos não são
@@ -64,6 +64,11 @@ Outra linha do mesmo trecho.
 ```
 
 Os horários são locais, conforme o relógio do Windows.
+
+### Se a captura falhar
+
+- **Área de transferência ocupada ou sem texto.** Copia o trecho de novo e pressiona o atalho. Se o aplicativo ainda não conseguiu ler o texto, não há rascunho para recuperar.
+- **Aviso de texto mantido em Nova anotação.** Mantém o ClipInbox aberto e escolhe **Nova anotação** na bandeja para recuperar o trecho. Se o aviso indicar gravação parcial ou incerta, confere o fim do Inbox antes de salvar o rascunho para evitar duplicar a entrada.
 
 ## Bandeja e anotações manuais
 
@@ -129,9 +134,9 @@ recuperável e não altera o Inbox. O conteúdo de anotações nunca entra no JS
   confere o final do Inbox antes de repetir, pois o registro pode já estar nele.
 - Não tenta novamente automaticamente e não trunca o arquivo para desfazer uma
   escrita parcial. Um erro de disco pode deixar um registro incompleto.
-- Uma captura que falhou fica temporariamente em memória e pode ser recuperada
-  em **Nova anotação**. Novas capturas aguardam essa recuperação. Não é histórico;
-  apenas um rascunho pendente. Encerrar ou perder o processo pode perder esse rascunho.
+- Enquanto houver uma [captura para recuperar](#se-a-captura-falhar), novos comandos
+  de captura aguardam. O rascunho fica em memória até ser aberto em **Nova anotação**
+  ou até o aplicativo encerrar.
 - Enquanto uma captura estiver sendo gravada, outro comando informa que é preciso
   aguardar. `MOD_NOREPEAT` também evita repetições da tecla mantida pressionada.
 
