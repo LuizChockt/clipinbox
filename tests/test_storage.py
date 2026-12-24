@@ -93,6 +93,8 @@ def test_invalid_text_does_not_write(writer, inbox, text):
         "exemplo".encode("utf-32"),
         "exemplo".encode("utf-16-be"),
         b"caf\xe9",
+        codecs.BOM_UTF8[:1],
+        codecs.BOM_UTF8[:2],
         b"\xff\xfe",
         b"a" * 70000 + b"\xff",
     ],
@@ -121,6 +123,15 @@ def test_structural_newline_matches_existing(writer, inbox, newline):
     writer.append(inbox, "novo")
     assert inbox.read_bytes() == (
         b"old" + newline * 2 + b"### 2026-01-02 03:04:05" + newline * 2 + b"novo" + newline * 2
+    )
+
+
+def test_lone_carriage_return_keeps_a_blank_line_between_captures(writer, inbox):
+    inbox.write_bytes(b"old\r")
+    writer.append(inbox, "first\r")
+    writer.append(inbox, "second")
+    assert inbox.read_bytes() == (
+        b"old\r\n\n### 2026-01-02 03:04:05\n\nfirst\r\n\n### 2026-01-02 03:04:05\n\nsecond\n\n"
     )
 
 

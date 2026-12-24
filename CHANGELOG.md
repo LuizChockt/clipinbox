@@ -1,5 +1,10 @@
 # Changelog
 
+## Ainda sem versão
+
+- O ClipInbox mantém o arquivo intacto se ele contém apenas uma marca de ordem de bytes (BOM) incompleta.
+- Uma linha em branco separa as anotações mesmo quando o texto anterior termina em um retorno de carro isolado (`\r`).
+
 ## 0.1.0
 
 - Captura explícita do clipboard por atalho Win32 e bandeja.

@@ -102,7 +102,9 @@ def _signature(info):
 def _validate_encoding(stream) -> bytes:
     """Stream once per external change, bounded memory, strict UTF-8."""
     stream.seek(0)
-    decoder = codecs.getincrementaldecoder("utf-8-sig")("strict")
+    # A complete BOM is valid UTF-8. The utf-8-sig decoder can silently buffer a
+    # partial BOM at EOF, even on the final call. We only need to validate bytes.
+    decoder = codecs.getincrementaldecoder("utf-8")("strict")
     newline = b"\n"
     found_newline = False
     previous = b""
@@ -130,7 +132,8 @@ def _blank_line_suffix(data: bytes, newline: bytes) -> bytes:
     normalized = data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
     if normalized.endswith(b"\n\n"):
         return b""
-    if normalized.endswith(b"\n"):
+    # An appended LF would merge with a trailing CR instead of adding a blank line.
+    if normalized.endswith(b"\n") and not (data.endswith(b"\r") and newline == b"\n"):
         return newline
     return newline * 2
 

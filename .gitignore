@@ -10,6 +10,8 @@ dist/
 release/
 *.log
 config.json
+.config-*.tmp
+Inbox.md
 test-results*.xml
 smoke-result*.json
 .coverage
