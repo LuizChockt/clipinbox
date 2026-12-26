@@ -126,6 +126,18 @@ def test_structural_newline_matches_existing(writer, inbox, newline):
     )
 
 
+def test_crlf_split_across_reads_is_preserved_on_later_captures(writer, inbox):
+    # The first 64 KiB read ends with CR. The next one starts with LF.
+    original = b"x" * 65535 + b"\r\n"
+    inbox.write_bytes(original)
+    writer.append(inbox, "primeira")
+    writer.append(inbox, "segunda")
+    header = b"### 2026-01-02 03:04:05\r\n\r\n"
+    assert inbox.read_bytes() == (
+        original + b"\r\n" + header + b"primeira\r\n\r\n" + header + b"segunda\r\n\r\n"
+    )
+
+
 def test_lone_carriage_return_keeps_a_blank_line_between_captures(writer, inbox):
     inbox.write_bytes(b"old\r")
     writer.append(inbox, "first\r")
