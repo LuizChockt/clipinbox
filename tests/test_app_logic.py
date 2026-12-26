@@ -64,6 +64,32 @@ def test_duplicate_event_while_capture_pending_does_not_read_again(tmp_path):
     assert len(calls) == len(operations) == 2  # Explicit same text allowed after completion.
 
 
+def test_queued_capture_keeps_the_original_text_and_destination(tmp_path):
+    first = tmp_path / "First.md"
+    second = tmp_path / "Second.md"
+    app = App.__new__(App)
+    app.failed_capture = None
+    app.capture_busy = False
+    app.config = Config(str(first))
+    app.root = SimpleNamespace(clipboard_get=lambda: "first note")
+    operations, writes = [], []
+    app.submit = lambda operation, done: operations.append((operation, done))
+    app.writer = SimpleNamespace(append=lambda path, text: writes.append((path, text)))
+    app.notify = lambda *args, **kwargs: None
+
+    app.capture()
+    app.config = Config(str(second))
+    app.root.clipboard_get = lambda: "second note"
+    operation, done = operations.pop()
+    done(operation(), None)
+    assert writes == [(first, "first note")]
+
+    app.capture()
+    operation, done = operations.pop()
+    done(operation(), None)
+    assert writes == [(first, "first note"), (second, "second note")]
+
+
 def test_failed_capture_retained_and_not_retried(tmp_path):
     app = App.__new__(App)
     app.failed_capture = None
